@@ -1,4 +1,5 @@
 // Mehndi Élan — Home Page
+// TODO: add 3D design elements to hero and cards
 import HeroSection from "@/components/home/HeroSection";
 import TrustSection from "@/components/home/TrustSection";
 import DesignCollections from "@/components/home/DesignCollections";
