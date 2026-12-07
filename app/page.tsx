@@ -6,6 +6,7 @@ import TrustSection from "@/components/home/TrustSection";
 import DesignCollections from "@/components/home/DesignCollections";
 import ServicesSection from "@/components/home/ServicesSection";
 import GalleryPreview from "@/components/home/GalleryPreview";
+import { GlobeImageSphere } from "@/components/ui/globe-image-sphere";
 import PackagesSection from "@/components/home/PackagesSection";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
 import ProcessTimeline from "@/components/home/ProcessTimeline";
@@ -21,6 +22,7 @@ export default function HomePage() {
       <DesignCollections />
       <ServicesSection />
       <GalleryPreview />
+      <GlobeImageSphere />
       <PackagesSection />
       <TestimonialsSection />
       <ProcessTimeline />
