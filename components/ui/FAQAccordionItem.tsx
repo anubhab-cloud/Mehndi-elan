@@ -70,8 +70,8 @@ export function FAQAccordionItem({
               transition={{ duration: 0.35, ease: "easeInOut" }}
               style={{ overflow: "hidden" }}
             >
-              <div className="pb-5 pl-16 pr-4">
-                <p className="text-sm font-body text-brown/65 leading-relaxed">{item.answer}</p>
+              <div className="pb-5 pl-0 sm:pl-16 pr-2 sm:pr-4">
+                <p className="text-sm font-body text-brown/80 leading-relaxed">{item.answer}</p>
               </div>
             </motion.div>
           )}

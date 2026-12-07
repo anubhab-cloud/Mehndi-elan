@@ -5,6 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import FloatingWhatsApp from "@/components/ui/FloatingWhatsApp";
 import FloatingCall from "@/components/ui/FloatingCall";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -53,6 +54,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
       <body className="font-sans bg-[#FDFBF7] text-[#3D2B1F] antialiased" suppressHydrationWarning>
+        <ScrollProgress />
         <Navbar />
         <main id="main-content" role="main">
           {children}

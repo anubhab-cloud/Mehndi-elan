@@ -1,20 +1,21 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { SITE_CONFIG } from "@/lib/constants";
 import { InstagramIcon } from "@/components/ui/Icons";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
 const INSTAGRAM_POSTS = [
-  { id: "ig1", bg: "#C9A84C", emoji: "🌸", caption: "Bridal perfection ✨" },
-  { id: "ig2", bg: "#6B1D2A", emoji: "👐", caption: "Arabic elegance 🌿" },
-  { id: "ig3", bg: "#3D2B1F", emoji: "💫", caption: "Minimal & modern" },
-  { id: "ig4", bg: "#8B2535", emoji: "🎊", caption: "Festival vibes 🪔" },
-  { id: "ig5", bg: "#A67C2E", emoji: "💍", caption: "Engagement magic 💛" },
-  { id: "ig6", bg: "#4A1020", emoji: "🌺", caption: "Peacock dreams 🦚" },
-  { id: "ig7", bg: "#5C3D2E", emoji: "✨", caption: "Royal bridal 👑" },
-  { id: "ig8", bg: "#C9A84C", emoji: "🌹", caption: "Garden of grace" },
-  { id: "ig9", bg: "#6B1D2A", emoji: "🕌", caption: "Heritage artistry" },
+  { id: "ig1", src: "/images/hero-hands.png", caption: "Bridal perfection" },
+  { id: "ig2", src: "/images/gallery-arabic.png", caption: "Arabic elegance" },
+  { id: "ig3", src: "/images/gallery-minimal.png", caption: "Minimal & modern" },
+  { id: "ig4", src: "/images/gallery-festival.png", caption: "Festive celebrations" },
+  { id: "ig5", src: "/images/gallery-indo-arabic.png", caption: "Indo-Arabic fusion" },
+  { id: "ig6", src: "/images/gallery-bridal.png", caption: "Royal bridal artistry" },
+  { id: "ig7", src: "/images/card-1.png", caption: "Intricate heritage motifs" },
+  { id: "ig8", src: "/images/card-2.png", caption: "Delicate floral trails" },
+  { id: "ig9", src: "/images/card-3.png", caption: "Mandala symmetry" },
 ];
 
 export default function InstagramFeed() {
@@ -34,34 +35,37 @@ export default function InstagramFeed() {
         />
 
         {/* Grid */}
-        <div className="grid grid-cols-3 gap-2 md:gap-3 max-w-3xl mx-auto">
+        <div className="grid grid-cols-3 gap-2.5 md:gap-4 max-w-3xl mx-auto">
           {INSTAGRAM_POSTS.map((post, i) => (
             <motion.a
               key={post.id}
               href={SITE_CONFIG.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, scale: 0.94 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.4, delay: i * 0.06 }}
-              whileHover={{ scale: 1.03, zIndex: 10 }}
-              className="aspect-square rounded-xl overflow-hidden relative group cursor-pointer block"
-              style={{ background: post.bg }}
+              transition={{ duration: 0.4, delay: i * 0.05 }}
+              className="aspect-square rounded-xl overflow-hidden relative group cursor-pointer block border border-gold/20 shadow-luxury"
               aria-label={`View Instagram post: ${post.caption}`}
             >
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 p-3">
-                <span className="text-4xl" role="img" aria-hidden="true">{post.emoji}</span>
-                <p className="text-white/0 group-hover:text-white/90 text-[11px] font-body text-center transition-all duration-300 leading-tight">
-                  {post.caption}
-                </p>
-              </div>
+              <Image
+                src={post.src}
+                alt={post.caption}
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-110"
+                sizes="(max-width: 768px) 33vw, 250px"
+                loading="lazy"
+              />
               <div
-                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
-                style={{ background: "rgba(0,0,0,0.35)" }}
+                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-2 p-3 text-center"
+                style={{ background: "rgba(42, 10, 16, 0.65)" }}
                 aria-hidden="true"
               >
-                <InstagramIcon className="w-8 h-8 text-white" />
+                <InstagramIcon className="w-6 h-6 text-[#E8C86D]" />
+                <p className="text-[#FAF6EE] text-xs font-body font-medium leading-tight">
+                  {post.caption}
+                </p>
               </div>
             </motion.a>
           ))}

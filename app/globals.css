@@ -50,6 +50,11 @@ body {
   overflow-x: hidden;
 }
 
+::selection {
+  background: rgba(201, 168, 76, 0.25);
+  color: var(--color-maroon-dark);
+}
+
 /* ─── Layout Utilities ─────────────────────────────────────────────────────── */
 .container-luxury {
   width: 100%;
@@ -135,6 +140,8 @@ body {
 /* ─── Button System ────────────────────────────────────────────────────────── */
 .btn-primary,
 .btn-terracotta {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -150,10 +157,29 @@ body {
   color: var(--color-gold-light);
   border: none;
   box-shadow: var(--shadow-maroon);
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
   text-decoration: none;
   white-space: nowrap;
+}
+
+.btn-primary::after,
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-primary:hover::after,
+.btn-gold:hover::after {
+  left: 140%;
 }
 
 .btn-primary:hover,
@@ -194,6 +220,8 @@ body {
 }
 
 .btn-gold {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;

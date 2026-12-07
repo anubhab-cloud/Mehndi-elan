@@ -3,29 +3,32 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
 const COLLECTIONS = [
   {
     id: 1,
-    number: "1",
-    title: "BRIDAL MAJESTY",
-    description: "Intricate traditional patterns for your special day",
+    number: "01",
+    title: "Bridal Majesty",
+    description: "Intricate traditional patterns tailored for your wedding day.",
     image: "/images/card-1.png",
     link: "/gallery?category=bridal",
   },
   {
     id: 2,
-    number: "2",
-    title: "ARABIC & MINIMALIST",
-    description: "Delicate modern accents and quick patterns",
+    number: "02",
+    title: "Arabic & Minimalist",
+    description: "Delicate modern accents, flowing florals, and contemporary grace.",
     image: "/images/card-2.png",
     link: "/gallery?category=arabic",
   },
   {
     id: 3,
-    number: "3",
-    title: "FESTIVE Mandalas",
-    description: "Traditional designs for Diwali, Eid, and celebrations",
+    number: "03",
+    title: "Festive Mandalas",
+    description: "Timeless celebratory designs for Diwali, Eid, and family gatherings.",
     image: "/images/card-3.png",
     link: "/gallery?category=festival",
   },
@@ -33,10 +36,14 @@ const COLLECTIONS = [
 
 export default function DesignCollections() {
   return (
-    <section className="relative bg-[#FAF6EE] py-16 md:py-24 overflow-hidden">
+    <section
+      className="relative bg-[#FAF6EE] section-padding overflow-hidden"
+      id="collections"
+      aria-labelledby="collections-heading"
+    >
       {/* Henna watermark pattern (bottom right) */}
       <div
-        className="absolute bottom-0 right-0 w-[400px] h-[400px] pointer-events-none opacity-20 z-0"
+        className="absolute bottom-0 right-0 w-[400px] h-[400px] pointer-events-none opacity-15 z-0"
         style={{
           backgroundImage: `url("data:image/svg+xml,%3Csvg width='300' height='300' viewBox='0 0 300 300' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='250' cy='250' r='180' stroke='%23C05836' stroke-width='1.5' fill='none'/%3E%3Ccircle cx='250' cy='250' r='120' stroke='%23C29B47' stroke-width='1' stroke-dasharray='4 4'/%3E%3C/svg%3E")`,
           backgroundRepeat: "no-repeat",
@@ -45,17 +52,13 @@ export default function DesignCollections() {
         aria-hidden="true"
       />
 
-      <div className="max-w-7xl mx-auto px-4 md:px-8 relative z-10">
-        {/* ── Section Header ────────────────────────────────────────── */}
-        <div className="text-center mb-12">
-          <div className="flex items-center justify-center gap-3">
-            <span className="text-[#C29B47] text-sm">❖</span>
-            <h2 className="font-serif text-[#4A121A] text-2xl md:text-3xl font-semibold tracking-[0.15em] uppercase">
-              DESIGN COLLECTIONS
-            </h2>
-            <span className="text-[#C29B47] text-sm">❖</span>
-          </div>
-        </div>
+      <div className="container-luxury relative z-10">
+        <SectionHeader
+          id="collections-heading"
+          subtitle="Signature Styles"
+          title="Design Collections"
+          description="Explore our curated henna aesthetics — from regal bridal artistry to effortless modern minimalism."
+        />
 
         {/* ── 3 Cards Grid ─────────────────────────────────────────── */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
@@ -67,8 +70,11 @@ export default function DesignCollections() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.15 }}
             >
-              <Link href={item.link} className="block group">
-                <div className="collection-card overflow-hidden rounded-2xl bg-[#3D0E15] flex flex-col">
+              <Link href={item.link} className="block group h-full">
+                <SpotlightCard
+                  spotlightColor="rgba(232, 200, 109, 0.22)"
+                  className="collection-card rounded-2xl bg-[#3D0E15] border border-gold/20 flex flex-col h-full"
+                >
                   {/* Image container with number badge */}
                   <div className="relative aspect-[4/3] w-full overflow-hidden">
                     <Image
@@ -78,23 +84,42 @@ export default function DesignCollections() {
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                       sizes="(max-width: 768px) 100vw, 33vw"
                     />
+                    <div
+                      className="absolute inset-0 pointer-events-none"
+                      style={{
+                        background: "linear-gradient(to top, rgba(61,14,21,0.45) 0%, transparent 45%)",
+                      }}
+                      aria-hidden="true"
+                    />
 
-                    {/* Top Left Gold Number Badge */}
-                    <div className="absolute top-3 left-3 w-8 h-8 rounded-sm bg-[#C29B47] flex items-center justify-center text-[#3D2B1F] font-serif font-bold text-sm shadow-md">
+                    {/* Top Left Gold Number Pill */}
+                    <div
+                      className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full text-[11px] font-body font-bold tracking-widest shadow-md"
+                      style={{
+                        background: "linear-gradient(135deg, #C9A84C, #E8C86D)",
+                        color: "#3D2B1F",
+                      }}
+                    >
                       {item.number}
                     </div>
                   </div>
 
                   {/* Dark Maroon Footer Box */}
-                  <div className="bg-[#3D0E15] p-5 text-center flex-1 flex flex-col justify-center border-t border-[#4A121A]">
-                    <h3 className="font-serif text-[#FAF6EE] text-base md:text-lg font-semibold tracking-wider uppercase mb-1.5 group-hover:text-[#E8C86D] transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="text-[#E8D5B7]/80 text-xs font-sans font-normal leading-relaxed max-w-xs mx-auto">
-                      {item.description}
-                    </p>
+                  <div className="bg-[#3D0E15] p-6 text-center flex-1 flex flex-col justify-between border-t border-gold/15">
+                    <div>
+                      <h3 className="font-display text-[#FAF6EE] text-xl font-semibold tracking-wide mb-2 group-hover:text-[#E8C86D] transition-colors">
+                        {item.title}
+                      </h3>
+                      <p className="text-[#E8D5B7]/85 text-sm font-body leading-relaxed max-w-xs mx-auto">
+                        {item.description}
+                      </p>
+                    </div>
+                    <div className="inline-flex items-center justify-center gap-1.5 mt-4 text-xs font-body font-medium tracking-wider uppercase text-[#E8C86D] group-hover:gap-2.5 transition-all">
+                      <span>Explore Collection</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </div>
                   </div>
-                </div>
+                </SpotlightCard>
               </Link>
             </motion.div>
           ))}

@@ -18,7 +18,7 @@ const ICON_MAP: Record<string, React.ElementType> = {
 export default function ProcessTimeline() {
   return (
     <section
-      className="section-padding overflow-hidden"
+      className="relative section-padding overflow-hidden"
       id="process"
       aria-labelledby="process-heading"
       style={{
@@ -102,7 +102,7 @@ export default function ProcessTimeline() {
                   <h3 className="font-display font-semibold text-ivory text-lg mb-2 group-hover:text-gold transition-colors">
                     {step.title}
                   </h3>
-                  <p className="text-sm font-body text-ivory/55 leading-relaxed max-w-[160px]">
+                  <p className="text-sm font-body text-ivory/80 leading-relaxed max-w-[210px]">
                     {step.description}
                   </p>
                 </motion.div>

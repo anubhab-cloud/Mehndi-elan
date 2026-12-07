@@ -75,7 +75,7 @@ function PackageCard({
         <div className="mb-5">
           <p
             className={`text-xs font-body font-medium tracking-[0.25em] uppercase mb-1 ${
-              isGold ? "text-gold/70" : isDiamond ? "text-gold/70" : "text-brown/50"
+              isGold ? "text-gold-light/85" : isDiamond ? "text-gold-light/85" : "text-brown/70"
             }`}
           >
             {pkg.subtitle}
@@ -99,7 +99,7 @@ function PackageCard({
           </div>
           <p
             className={`text-xs font-body ${
-              isGold ? "text-ivory/50" : isDiamond ? "text-ivory/40" : "text-brown/50"
+              isGold ? "text-ivory/75" : isDiamond ? "text-ivory/70" : "text-brown/70"
             }`}
           >
             {pkg.priceNote}
@@ -138,7 +138,7 @@ function PackageCard({
               </div>
               <span
                 className={`text-sm font-body leading-snug ${
-                  isGold ? "text-ivory/80" : isDiamond ? "text-ivory/70" : "text-brown/70"
+                  isGold ? "text-ivory/90" : isDiamond ? "text-ivory/85" : "text-brown/80"
                 }`}
               >
                 {feature}
@@ -181,7 +181,7 @@ export default function PackagesSection() {
           description="Every package is a promise of excellence. Pricing is bespoke — enquire today for a personalised quote tailored to your vision."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
           {PACKAGES.map((pkg, i) => (
             <PackageCard key={pkg.id} pkg={pkg} index={i} />
           ))}
@@ -191,11 +191,11 @@ export default function PackagesSection() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="text-center text-xs font-body text-brown/45 mt-8 max-w-lg mx-auto"
+          className="text-center text-xs font-body text-brown/70 mt-8 max-w-lg mx-auto"
         >
           All packages include home visits, premium henna cones, and aftercare kits.
           Custom packages available for groups and corporate events.{" "}
-          <Link href="/contact" className="text-gold hover:underline">
+          <Link href="/contact" className="text-gold-dark font-medium hover:underline">
             Contact us
           </Link>{" "}
           to discuss your requirements.

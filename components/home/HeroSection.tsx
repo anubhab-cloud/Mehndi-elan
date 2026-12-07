@@ -11,9 +11,11 @@ export default function HeroSection() {
       className="relative overflow-hidden min-h-[calc(100svh-64px)] flex items-center"
       style={{ background: "linear-gradient(135deg, #FDFBF7 0%, #FAF6EE 60%, #F5EDE0 100%)" }}
     >
-      {/* Decorative henna mandala SVG — left */}
-      <div
-        className="absolute top-[-60px] left-[-80px] w-[480px] h-[480px] pointer-events-none opacity-[0.07] z-0 hidden lg:block"
+      {/* Decorative henna mandala SVG — left (slow ambient rotation) */}
+      <motion.div
+        animate={{ rotate: 360 }}
+        transition={{ duration: 90, repeat: Infinity, ease: "linear" }}
+        className="absolute top-[-60px] left-[-80px] w-[480px] h-[480px] pointer-events-none opacity-[0.08] z-0 hidden lg:block"
         style={{
           backgroundImage: `url("data:image/svg+xml,%3Csvg width='480' height='480' viewBox='0 0 480 480' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='240' cy='240' r='220' stroke='%23C9A84C' stroke-width='1.5'/%3E%3Ccircle cx='240' cy='240' r='170' stroke='%23C9A84C' stroke-width='1' stroke-dasharray='5 5'/%3E%3Ccircle cx='240' cy='240' r='120' stroke='%23C9A84C' stroke-width='1'/%3E%3Ccircle cx='240' cy='240' r='70' stroke='%23C9A84C' stroke-width='1' stroke-dasharray='3 3'/%3E%3Ccircle cx='240' cy='240' r='25' stroke='%23C9A84C' stroke-width='1.5'/%3E%3Cpath d='M240 20 L240 460 M20 240 L460 240 M70 70 L410 410 M410 70 L70 410' stroke='%23C9A84C' stroke-width='0.5'/%3E%3C/svg%3E")`,
           backgroundRepeat: "no-repeat",
@@ -59,8 +61,9 @@ export default function HeroSection() {
                 Where Every Stroke
                 <br />
                 <span
+                  className="italic"
                   style={{
-                    background: "linear-gradient(135deg, #4A1020 0%, #6B1D2A 50%, #4A1020 100%)",
+                    background: "linear-gradient(135deg, #6B1D2A 0%, #C05836 100%)",
                     WebkitBackgroundClip: "text",
                     WebkitTextFillColor: "transparent",
                     backgroundClip: "text",
@@ -81,13 +84,13 @@ export default function HeroSection() {
               </div>
 
               {/* Subtitle */}
-              <p className="font-body text-[#5C4538] text-base sm:text-lg max-w-lg leading-relaxed mb-10">
+              <p className="font-body text-[#5C4538] text-base sm:text-lg max-w-lg leading-relaxed mb-9">
                 Intricate, personalised bridal henna by <strong className="text-[#4A1020] font-semibold">{SITE_CONFIG.artist}</strong>.
                 Bespoke designs crafted with 100% natural, organic henna for your most treasured moments.
               </p>
 
               {/* CTA Buttons */}
-              <div className="flex flex-wrap items-center gap-4 mb-10">
+              <div className="flex flex-wrap items-center gap-4 mb-9">
                 <Link href="/gallery" className="btn-primary">
                   Explore Gallery
                 </Link>
@@ -96,18 +99,16 @@ export default function HeroSection() {
                 </Link>
               </div>
 
-              {/* Trust indicators */}
-              <div className="flex flex-wrap items-center gap-6 pt-6 border-t border-[#E8DFC8]">
-                {[
-                  { value: "1,200+", label: "Happy Brides" },
-                  { value: "12+", label: "Years Experience" },
-                  { value: "4.9★", label: "Google Rating" },
-                ].map((stat) => (
-                  <div key={stat.label} className="flex flex-col">
-                    <span className="font-display font-semibold text-xl text-[#4A1020]">{stat.value}</span>
-                    <span className="text-xs font-body text-[#5C4538]/70">{stat.label}</span>
-                  </div>
-                ))}
+              {/* Subtle Editorial Assurance Strip */}
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-5 border-t border-[#E8DFC8] text-xs font-body text-[#5C4538]/85">
+                <span className="flex items-center gap-1.5">
+                  <span className="text-[#C9A84C]" aria-hidden="true">★</span>
+                  <strong className="text-[#4A1020] font-semibold">4.9/5</strong> Google Rating (240+ Reviews)
+                </span>
+                <span className="text-[#C9A84C]/50 hidden sm:inline" aria-hidden="true">•</span>
+                <span>100% Natural Organic Henna</span>
+                <span className="text-[#C9A84C]/50 hidden sm:inline" aria-hidden="true">•</span>
+                <span>UK-Wide Home Service</span>
               </div>
             </motion.div>
           </div>
@@ -146,21 +147,24 @@ export default function HeroSection() {
               />
             </div>
 
-            {/* Floating badge */}
+            {/* Floating badge with gentle ambient float */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.6 }}
-              className="absolute bottom-8 -left-6 rounded-2xl px-5 py-4 shadow-xl hidden lg:flex items-center gap-3"
+              animate={{ opacity: 1, y: [0, -6, 0] }}
+              transition={{
+                opacity: { delay: 0.6, duration: 0.6 },
+                y: { delay: 1.2, duration: 4.5, repeat: Infinity, ease: "easeInOut" },
+              }}
+              className="absolute bottom-4 left-4 lg:bottom-8 lg:-left-6 rounded-2xl px-4 py-3 lg:px-5 lg:py-4 shadow-xl flex items-center gap-3"
               style={{
                 background: "linear-gradient(135deg, #4A1020, #6B1D2A)",
                 border: "1px solid rgba(201,168,76,0.35)",
               }}
             >
               <div className="flex flex-col">
-                <span className="font-display font-semibold text-2xl text-[#E8C86D] leading-none">100%</span>
-                <span className="text-[10px] font-body text-[#FAF6EE]/70 tracking-wide mt-0.5">Natural Organic</span>
-                <span className="text-[10px] font-body text-[#FAF6EE]/70 tracking-wide">Henna Guaranteed</span>
+                <span className="font-display font-semibold text-xl lg:text-2xl text-[#E8C86D] leading-none">100%</span>
+                <span className="text-[10px] font-body text-[#FAF6EE]/85 tracking-wide mt-0.5">Natural Organic</span>
+                <span className="text-[10px] font-body text-[#FAF6EE]/85 tracking-wide">Henna Guaranteed</span>
               </div>
             </motion.div>
           </motion.div>

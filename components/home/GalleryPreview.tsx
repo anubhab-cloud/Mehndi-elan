@@ -47,13 +47,20 @@ export default function GalleryPreview() {
               key={cat.value}
               onClick={() => setActiveCategory(cat.value)}
               aria-pressed={activeCategory === cat.value}
-              className={`px-5 py-2 rounded-full text-xs font-body font-medium tracking-wide transition-all duration-300 ${
+              className={`relative px-5 py-2 rounded-full text-xs font-body font-medium tracking-wide transition-colors duration-300 ${
                 activeCategory === cat.value
-                  ? "bg-maroon text-gold-light shadow-maroon"
-                  : "bg-ivory border border-gold/20 text-brown/70 hover:border-gold/50 hover:text-maroon"
+                  ? "text-gold-light"
+                  : "bg-ivory border border-gold/20 text-brown/75 hover:border-gold/50 hover:text-maroon"
               }`}
             >
-              {cat.label}
+              {activeCategory === cat.value && (
+                <motion.span
+                  layoutId="gallery-filter-pill"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  className="absolute inset-0 rounded-full bg-maroon shadow-maroon -z-0"
+                />
+              )}
+              <span className="relative z-10">{cat.label}</span>
             </button>
           ))}
         </motion.div>

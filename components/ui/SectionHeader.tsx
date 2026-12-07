@@ -72,7 +72,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
           viewport={{ once: true }}
           transition={{ delay: 0.3 }}
           className={`text-base font-body ${
-            isDark ? "text-ivory/65" : "text-brown/60"
+            isDark ? "text-ivory/80" : "text-brown/75"
           } max-w-2xl ${centered ? "mx-auto" : ""} leading-relaxed`}
         >
           {description}
